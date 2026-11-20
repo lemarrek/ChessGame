@@ -1,8 +1,5 @@
 package model;
 
-import java.util.HashMap;
-import java.util.Map;
-
 public class Board {
 	private Square[][] board;
 	
@@ -24,6 +21,28 @@ public class Board {
 				board[row][col]=new Square(row, col, null, ColorSquare);
 			}
 		}
+		initializePieces();
+	}
+
+	private void initializePieces(){
+		// Initialize pawns
+		for (int col = 0; col < 8; col++) {
+			board[1][col].setPiece(Piece.BLACKPAWN);
+			board[6][col].setPiece(Piece.WHITEPAWN);
+		}
+		// Initialize other pieces
+		Piece[] whitePieces = {
+			Piece.WHITEROOK, Piece.WHITEKNIGHT, Piece.WHITEBISHOP, Piece.WHITEQUEEN,
+			Piece.WHITEKING, Piece.WHITEBISHOP, Piece.WHITEKNIGHT, Piece.WHITEROOK
+		};
+		Piece[] blackPieces = {
+			Piece.BLACKROOK, Piece.BLACKKNIGHT, Piece.BLACKBISHOP, Piece.BLACKQUEEN,
+			Piece.BLACKKING, Piece.BLACKBISHOP, Piece.BLACKKNIGHT, Piece.BLACKROOK
+		};
+		for (int col = 0; col < 8; col++) {
+			board[0][col].setPiece(blackPieces[col]);
+			board[7][col].setPiece(whitePieces[col]);
+		}
 	}
 	
 	private void printBoard() {
@@ -33,7 +52,26 @@ public class Board {
 	        for (int col = 0; col < 8; col++) {
 	            Square square = board[row][col];
 	            if (square.getPiece() != null) {
-	                System.out.print("P "); 
+	                switch (square.getPiece().getName()) {
+	                    case "PAWN":
+	                        System.out.print("P ");
+	                        break;
+	                    case "ROOK":
+	                        System.out.print("R ");
+	                        break;
+	                    case "KNIGHT":
+	                        System.out.print("N ");
+	                        break;
+	                    case "BISHOP":
+	                        System.out.print("B ");
+	                        break;
+	                    case "QUEEN":
+	                        System.out.print("Q ");
+	                        break;
+	                    case "KING":
+	                        System.out.print("K ");
+	                        break;
+	                }
 	            } else {
 	                if (square.getColor() == Color.WHITE) {
 	                    System.out.print("O ");
